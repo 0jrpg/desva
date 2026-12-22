@@ -1,4 +1,5 @@
 "use client";
+import { base } from "@/lib/base";
 import { useState } from "react";
 import { supabase } from "@/lib/supabase";
 export default function Entrar() {
@@ -8,10 +9,10 @@ export default function Entrar() {
     const origin = location.origin;
     const { error } =
       mode === "in" ? await supabase.auth.signInWithPassword({ email, password }) :
-      mode === "up" ? await supabase.auth.signUp({ email, password, options: { emailRedirectTo: origin + "/tarefas" } }) :
-      await supabase.auth.resetPasswordForEmail(email, { redirectTo: origin + "/nova-senha" });
+      mode === "up" ? await supabase.auth.signUp({ email, password, options: { emailRedirectTo: origin + base + "/tarefas/" } }) :
+      await supabase.auth.resetPasswordForEmail(email, { redirectTo: origin + base + "/nova-senha/" });
     if (error) return setMsg("Não deu certo: " + error.message);
-    if (mode === "in") location.href = "/tarefas";
+    if (mode === "in") location.href = base + "/tarefas/";
     else setMsg("Confira seu e-mail para continuar.");
   }
   return (<>

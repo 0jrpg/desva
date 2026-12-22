@@ -1,4 +1,5 @@
 "use client";
+import { base } from "@/lib/base";
 import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase";
 type Task = { id: string; title: string; category: string; due: string | null; done: boolean };
@@ -10,7 +11,7 @@ export default function Tarefas() {
     if (error) return setMsg("Erro ao carregar: " + error.message);
     setTasks(data); setMsg(data.length ? "" : "Nenhuma tarefa ainda. Adicione a primeira.");
   }
-  useEffect(() => { supabase.auth.getSession().then(({ data }) => data.session ? load() : location.replace("/entrar")); }, []);
+  useEffect(() => { supabase.auth.getSession().then(({ data }) => data.session ? load() : location.replace(base + "/entrar/")); }, []);
   async function change(q: PromiseLike<{ error: { message: string } | null }>) {
     const { error } = await q;
     error ? setMsg("Não deu certo: " + error.message) : await load();
@@ -34,6 +35,6 @@ export default function Tarefas() {
         <span>{t.title}<br /><small>{t.category}{t.due && ", até " + t.due.split("-").reverse().join("/")}</small></span>
         <button onClick={() => change(supabase.from("tasks").delete().eq("id", t.id))}>Excluir</button>
       </li>))}</ul>
-    <button onClick={async () => { await supabase.auth.signOut(); location.href = "/"; }}>Sair</button>
+    <button onClick={async () => { await supabase.auth.signOut(); location.href = base + "/"; }}>Sair</button>
   </>);
 }

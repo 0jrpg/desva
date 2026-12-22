@@ -1,3 +1,4 @@
+import { base } from "@/lib/base";
 import Demo from "./demo";
 const areas = ["Documentos","Governo","Saúde","Educação","Transporte","Trabalho","Moradia","Finanças","Tecnologia","Consumidor","Serviços cotidianos"];
 export default function Home() {
@@ -7,7 +8,7 @@ export default function Home() {
       <div>
         <h1>Menos complicação. Mais vida.</h1>
         <p className="lead">Tire a burocracia da cabeça: anote o que precisa resolver, escolha um prazo e acompanhe até concluir.</p>
-        <a className="btn main" href="/entrar">Criar conta grátis</a> <a className="btn" href="#como">Ver como funciona</a>
+        <a className="btn main" href={base + "/entrar"}>Criar conta grátis</a> <a className="btn" href="#como">Ver como funciona</a>
       </div>
       <Demo />
     </section>
@@ -27,6 +28,6 @@ export default function Home() {
       <div><h2>Suas tarefas são suas</h2><p>Cada conta acessa somente os próprios registros, com essa regra aplicada no banco de dados.</p></div>
       <div><h2>Em construção</h2><p>Desva IA, guias com fontes oficiais, documentos e o app Android ainda não estão disponíveis.</p></div>
     </section>
-    <section className="end"><h2>O que você quer resolver primeiro?</h2><a className="btn main" href="/entrar">Começar agora</a></section>
+    <section className="end"><h2>O que você quer resolver primeiro?</h2><a className="btn main" href={base + "/entrar"}>Começar agora</a></section>
   </>);
 }
