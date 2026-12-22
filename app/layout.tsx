@@ -9,7 +9,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       <body>
         <header className="top">
           <a className="logo" href={base + "/"}><i aria-hidden />desva</a>
-          <nav><a className="hide" href={base + "/#como"}>Como funciona</a><a className="hide" href={base + "/#areas"}>Áreas</a><a href={base + "/tarefas"}>Minhas tarefas</a><a className="btn" href={base + "/entrar"}>Entrar</a></nav>
+          <nav><a className="hide" href={base + "/#como"}>Como funciona</a><a className="hide" href={base + "/#areas"}>Áreas</a><a href={base + "/tarefas"}>Minhas tarefas</a></nav>
         </header>
         <main>{children}</main>
         <footer><strong>desva</strong><span>Menos complicação. Mais vida.</span></footer>
