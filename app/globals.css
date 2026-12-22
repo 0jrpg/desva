@@ -1,0 +1,39 @@
+:root{color-scheme:light dark;--bg:#fbfbff;--fg:#14113a;--mute:#57547c;--card:#fff;--line:#e2e0f3;--brand:#4b37e6;--hi:#c9f24b}
+@media(prefers-color-scheme:dark){:root{--bg:#0d0b26;--fg:#f0effd;--mute:#b3b0d8;--card:#19163d;--line:#302c63;--brand:#a89dff}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.55 "Bricolage Grotesque",system-ui,sans-serif;overflow-x:hidden}
+.top,main,footer{max-width:1120px;margin:auto;padding:20px 24px}
+.top,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.top{position:relative;z-index:2}nav a{color:var(--fg);text-decoration:none;font-weight:600;font-size:15px}a{color:var(--brand)}
+.logo{display:flex;gap:8px;align-items:center;font-weight:800;font-size:27px;letter-spacing:-.04em;color:var(--fg);text-decoration:none}
+.logo i{width:22px;height:22px;border-radius:7px 50% 50% 7px;background:linear-gradient(135deg,var(--brand),var(--hi))}
+h1,h2{line-height:1.05;letter-spacing:-.035em;text-wrap:balance}
+h1{font-size:clamp(44px,7vw,82px);font-weight:800;margin:0 0 24px}h2{font-size:clamp(28px,4vw,42px);margin:0 0 20px}
+.lead{font-size:20px;color:var(--mute);max-width:30em;margin-bottom:28px}
+input,select,button,.btn{font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 16px}
+button,.btn{cursor:pointer;font-weight:600;text-decoration:none;display:inline-block}
+button:hover,.btn:hover{border-color:var(--brand)}
+.main,nav .main,.btn.main{background:var(--hi);border-color:var(--hi);color:#14113a}
+section{padding:72px 0;scroll-margin-top:20px}
+.hero{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:48px;align-items:center;min-height:620px}
+.ribbon{position:absolute;z-index:-1;top:-260px;bottom:40px;left:52%;width:100vw;transform:skewY(-12deg);background:linear-gradient(115deg,#4b37e6,#8b5cf6 40%,#e879c8 70%,#c9f24b)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 40px 80px -30px #1d126699}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}.tabs button{font-size:14px;padding:6px 12px;border-radius:99px}
+.tabs button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+progress{width:100%;height:8px;margin:18px 0 6px;accent-color:var(--brand)}
+.panel label{display:flex;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.panel label.on{text-decoration:line-through;color:var(--mute)}.panel small{display:block;margin-top:14px;color:var(--mute)}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--brand);flex:none}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;padding:0;list-style:none;counter-reset:s}
+.steps li{border-top:3px solid var(--brand);padding-top:16px;counter-increment:s}
+.steps b{font-size:24px}.steps b::before{content:counter(s) ". "}
+.areas{display:flex;flex-wrap:wrap;gap:12px;padding:0;list-style:none}
+.areas li{font-size:clamp(18px,2.5vw,28px);font-weight:600;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:10px 24px}
+.band{display:grid;grid-template-columns:1fr 1fr;gap:48px;background:#1b1456;color:#fff;border-radius:28px;padding:56px}
+.end{text-align:center}footer{border-top:1px solid var(--line);color:var(--mute)}
+main form{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}main form.col{flex-direction:column;max-width:360px}
+main ul:not(.areas){list-style:none;padding:0}main ul:not(.areas) li{display:flex;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding:14px 0}
+li span{flex:1;overflow-wrap:anywhere}li.done span{text-decoration:line-through;opacity:.6}:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+@media(max-width:800px){.hide{display:none}.hero,.steps,.band{grid-template-columns:minmax(0,1fr)}.ribbon{left:-25vw;top:auto;height:360px;bottom:80px}.band{padding:32px}nav{gap:12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.top nav{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 6px 6px 18px}@media(max-width:800px){.top{padding-inline:16px}.top nav{padding-left:12px}}
