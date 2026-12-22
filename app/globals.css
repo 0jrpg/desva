@@ -37,3 +37,4 @@ li span{flex:1;overflow-wrap:anywhere}li.done span{text-decoration:line-through;
 @media(max-width:800px){.hide{display:none}.hero,.steps,.band{grid-template-columns:minmax(0,1fr)}.ribbon{left:-25vw;top:auto;height:360px;bottom:80px}.band{padding:32px}nav{gap:12px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .top nav{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 6px 6px 18px}@media(max-width:800px){.top{padding-inline:16px}.top nav{padding-left:12px}}
+.doc{max-width:70ch;margin:auto}.doc section{padding:4px 0}.login label{font-size:14px;display:flex;gap:8px}
